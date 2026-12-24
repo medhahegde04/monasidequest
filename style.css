@@ -24,9 +24,11 @@
     --tag-ds-bg: #90c4f826;
     --tag-gamedev-bg: #8264dc26;
     --tag-other-bg: #64c89626;
+    --tag-ml-bg: #f5b86b26;
  
     --tag-gamedev: #a78bfa;
     --tag-other: #78e3b8;
+    --tag-ml: #f5b86b;
  
     --border-hover: #6a9fd880;
     --glow-soft: #6a9fd81a;
@@ -411,8 +413,7 @@ h3 {
     border-left: 3px solid transparent;
     border-radius: var(--radius);
     padding: 1.8rem 1.8rem;
-    transition: background-color 0.3s ease, border-color 0.3s ease,
-                transform 0.15s ease, box-shadow 0.3s ease;
+    transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.15s ease, box-shadow 0.3s ease;
     transform-style: preserve-3d;
     will-change: transform;
 }
@@ -481,6 +482,10 @@ h3 {
 .tag-other {
     background: var(--tag-other-bg);
     color: var(--tag-other);
+}
+.tag-ml {
+    background: var(--tag-ml-bg);
+    color: var(--tag-ml);
 }
 
 .project-status {
