@@ -253,6 +253,50 @@ revealEls.forEach(el => observer.observe(el));
 
 
 /* ---------- DYNAMIC PROJECT DISPLAY ---------- */
+function buildProjectMedia(project) {
+    const items = project.media || [];
+    if (!items.length) return '';
+
+    const slides = items.map((src, i) => {
+        const safe = escapeHTML(src);
+        const label = escapeHTML(`${project.title} (${i + 1} of ${items.length})`);
+
+        const inner = /\.(mp4|webm)$/i.test(src)
+            ? `<video src="${safe}#t=0.1" controls playsinline preload="metadata" aria-label="${label}"></video>`
+            : `<a href="${safe}" target="_blank"><img src="${safe}" alt="${label}" loading="lazy"></a>`;
+
+        return `<div class="media-slide${i ? ' hidden' : ''}">${inner}</div>`;
+    }).join('');
+
+    const controls = items.length > 1
+        ? `<div class="media-controls">
+                <button type="button" data-step="-1" aria-label="Previous">‹</button>
+                <span class="media-count">1/${items.length}</span>
+                <button type="button" data-step="1" aria-label="Next">›</button>
+            </div>`
+        : '';
+
+    return `<div class="project-media">${slides}${controls}</div>`;
+}
+
+document.addEventListener('click', e => {
+    const btn = e.target.closest('.media-controls button');
+    if (!btn) return;
+
+    const box = btn.closest('.project-media');
+    const slides = Array.from(box.querySelectorAll('.media-slide'));
+    const current = slides.findIndex(s => !s.classList.contains('hidden'));
+    const next = (current + Number(btn.dataset.step) + slides.length) % slides.length;
+    const video = slides[current].querySelector('video');
+
+    if (video) video.pause();
+
+    slides[current].classList.add('hidden');
+    slides[next].classList.remove('hidden');
+    box.querySelector('.media-count').textContent = `${next + 1}/${slides.length}`;
+});
+
+
 function buildCard(project) {
     const githubLink = project.github ? `<a href="${project.github}" target="_blank" class="project-link">Github →</a>` : '';
     const liveLink = project.live ? `<a href="${project.live}" target="_blank" class="project-link">Live →</a>` : '';
@@ -264,6 +308,7 @@ function buildCard(project) {
                 <span class="project-tag ${project.tagClass}">${project.tag}</span>
                 <span class="project-status">${project.status}</span>
             </div>
+            ${buildProjectMedia(project)}
             <h3>${project.title}</h3>
             <p>${project.description}</p>
             ${linksRow}
@@ -293,7 +338,7 @@ if (allContainer) {
 /* ---------- FEATURED CARD TILT ---------- */
 function initFeaturedTilt() {
     const card = document.querySelector('.featured-single .project-card');
-    if (!card) return;
+    if (!card || card.querySelector('.project-media')) return;
 
     const maxTilt = 6; // degrees
 
