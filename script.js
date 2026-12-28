@@ -297,6 +297,18 @@ document.addEventListener('click', e => {
 });
 
 
+function buildProjectNotes(project) {
+    if (!project.notes) return '';
+
+    return `
+        <details class="project-notes">
+            <summary>More notes</summary>
+            <div>${escapeHTML(project.notes)}</div>
+        </details>
+    `;
+}
+
+
 function buildCard(project) {
     const githubLink = project.github ? `<a href="${project.github}" target="_blank" class="project-link">Github →</a>` : '';
     const liveLink = project.live ? `<a href="${project.live}" target="_blank" class="project-link">Live →</a>` : '';
@@ -311,6 +323,7 @@ function buildCard(project) {
             ${buildProjectMedia(project)}
             <h3>${project.title}</h3>
             <p>${project.description}</p>
+            ${buildProjectNotes(project)}
             ${linksRow}
         </div>
     `;

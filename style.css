@@ -494,6 +494,23 @@ h3 {
     padding: 0 0.6rem;
 }
 
+.project-notes {
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.project-notes summary {
+    color: var(--accent);
+    cursor: none;
+}
+
+.project-notes div {
+    margin-top: 0.5rem;
+    white-space: pre-line;
+    max-height: 14rem;
+    overflow-y: auto;
+}
+
 .project-card-header {
     display: flex;
     align-items: center;
